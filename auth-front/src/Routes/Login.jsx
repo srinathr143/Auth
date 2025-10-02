@@ -1,35 +1,36 @@
-import {
-  FormControl,
-  FormLabel,
-  VStack,
-  Button,
-  Input,
-} from '@chakra-ui/react'
+import { VStack, FormControl, FormLabel, Input, Button, Text} from '@chakra-ui/react'
 import { useState } from 'react'
-import { login } from '../endpoints/api'
+import { useAuth } from '../contexts/useAuth'
+import { useNavigate } from 'react-router-dom'
 
 
 const Login = () => {
-    const [userName , setUserName] = useState('')
+    const [username, setUsername] = useState('')
     const [password, setPassword] = useState('')
-
-    const handleLogin = () =>{
-        login(userName, password)
+    const {login_user} = useAuth()
+    const nav = useNavigate()
+    
+    const handlelogin = async() => {
+       login_user(username,password)
     }
+
+    const handleregister = () =>{
+      nav('/register')
+    }
+
   return (
-    <>
-        <VStack>
-            <FormControl>
-                <FormLabel>Username</FormLabel>
-                <Input type='text' onChange={e=>setUserName(e.target.value)} />
-            </FormControl>
-            <FormControl>
-                <FormLabel>Password</FormLabel>
-                <Input type='password' onChange={e=>setPassword(e.target.value)} />
-            </FormControl>
-            <Button onClick={handleLogin}>Login</Button>
-        </VStack>
-    </>
+    <VStack>
+        <FormControl>
+            <FormLabel>Username</FormLabel>
+                <Input type='text' onChange={(e)=>setUsername(e.target.value)} value={username} />
+        </FormControl>
+        <FormControl>
+            <FormLabel>Password</FormLabel>
+                <Input type='password' onChange={(e)=>setPassword(e.target.value)} value={password} />
+        </FormControl>
+        <Button onClick={handlelogin}>Login</Button>
+        <Text onClick={handleregister}>Does not have an account? SignUP</Text>
+    </VStack>
   )
 }
 
