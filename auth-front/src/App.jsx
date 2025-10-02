@@ -1,20 +1,24 @@
-import { useState } from 'react'
-import {BrowserRouter as Router, Routes, Route, Link} from 'react-router-dom';
-import { ChakraProvider } from '@chakra-ui/react';
+import {BrowserRouter as Router, Routes, Route} from 'react-router-dom';
 import Login from './Routes/Login';
-import Menu from './Routes/Menu'
+import Register from './Routes/Register'
+import { ChakraProvider } from '@chakra-ui/react';
+import Menu from './Routes/Menu';
+import { AuthProvider } from './contexts/useAuth';
+import PrivateRoute from './components/PrivateRoute';
 
-function App() {
-
+const App = () => {
   return (
-      <ChakraProvider>
-        <Router>
+    <ChakraProvider>
+      <Router>
+        <AuthProvider>
           <Routes>
-            <Route path='/login' element={<Login/>}/>
-            <Route path='/' element={<Menu/>}/>
+            <Route path='/login' element={<Login/>} />
+            <Route path='/menu' element={<PrivateRoute><Menu/></PrivateRoute>}/>
+            <Route path='/register' element={<Register />} />
           </Routes>
-        </Router>
-      </ChakraProvider>
+        </AuthProvider>
+      </Router>
+    </ChakraProvider>
   )
 }
 

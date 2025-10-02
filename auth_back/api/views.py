@@ -81,6 +81,11 @@ def logout(request):
         return res
     except Exception as e:
         return Response({'Success':False,'error':str(e)})
+    
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def is_authenticated(request):
+    return Response({"success":True})
 
 
 @api_view(['POST'])
